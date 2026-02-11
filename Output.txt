@@ -1,0 +1,75 @@
+===============================
+TASK 1: LOGIN (POST /auth/login)
+===============================
+
+# Command:
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"abdussamad@35.com","password":"1234"}'
+
+# Server Output (console):
+[OTP] Session i42ipe generated with OTP: 295858
+
+# Response:
+{
+  "message": "OTP sent",
+  "loginSessionId": "i42ipe"
+}
+
+
+
+========================================
+TASK 2: VERIFY OTP (POST /auth/verify-otp)
+========================================
+
+# Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"i42ipe","otp":"295858"}'
+
+# cookies.txt created successfully.
+
+# Response:
+{
+  "message": "OTP verified",
+  "sessionId": "i42ipe"
+}
+
+
+
+=================================
+TASK 3: GENERATE TOKEN (auth/token)
+=================================
+
+# Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+# Response:
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFiZHVzc2FtYWRAMzUuY29tIiwic2Vzc2lvbklkIjoiaTQyaXBlIiwiaWF0IjoxNzcwODM2NTQ4LCJleHAiOjE3NzA4Mzc0NDh9.3WoahhF-kJYyxp_nNuYtL5kQa6XvQyjiHP58iuB4xC0",
+  "expires_in": 900
+}
+
+
+
+======================================
+TASK 4: ACCESS PROTECTED ROUTE (/protected)
+======================================
+
+# Command:
+curl -H "Authorization: Bearer <access_token_here>" http://localhost:3000/protected
+
+# Actual Used Token:
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFiZHVzc2FtYWRAMzUuY29tIiwic2Vzc2lvbklkIjoiaTQyaXBlIiwiaWF0IjoxNzcwODM2NTQ4LCJleHAiOjE3NzA4Mzc0NDh9.3WoahhF-kJYyxp_nNuYtL5kQa6XvQyjiHP58iuB4xC0
+
+# Response:
+{
+  "message": "Access granted",
+  "user": {
+    "email": "abdussamad@35.com",
+    "sessionId": "eecas3",
+    "iat": 1770835924,
+    "exp": 1770836824
+  },
+  "success_flag": "FLAG-YWJkdXNzYW1hZEAzNS5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="
+}
